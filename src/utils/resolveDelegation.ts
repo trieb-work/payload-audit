@@ -3,7 +3,7 @@ import type {
   AuditDelegationConfig,
   AuditDelegationUser,
   PayloadRequest,
-} from '../types'
+} from '../types.js'
 
 /**
  * Result of resolving the delegator (actor) and the delegated subject for an

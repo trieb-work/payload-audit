@@ -1,4 +1,4 @@
-import type { AuditRequestContext } from '../types'
+import type { AuditRequestContext } from '../types.js'
 
 /**
  * Returns whether a document lifecycle hook should skip writing an audit entry.

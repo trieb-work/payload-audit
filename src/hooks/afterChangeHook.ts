@@ -1,11 +1,11 @@
 import type { CollectionAfterChangeHook } from 'payload'
 
-import type { AuditAction, AuditHookOptions } from '../types'
+import type { AuditAction, AuditHookOptions } from '../types.js'
 
-import { extractTenant, extractTenantName } from '../utils/extractTenant'
-import { resolveDocTitle } from '../utils/resolveDocTitle'
-import { shouldSkipDocumentAudit } from '../utils/shouldSkipDocumentAudit'
-import { writeAuditLog } from '../utils/writeAuditLog'
+import { extractTenant, extractTenantName } from '../utils/extractTenant.js'
+import { resolveDocTitle } from '../utils/resolveDocTitle.js'
+import { shouldSkipDocumentAudit } from '../utils/shouldSkipDocumentAudit.js'
+import { writeAuditLog } from '../utils/writeAuditLog.js'
 
 /**
  * Builds an `afterChange` hook that records a create or update audit entry.
