@@ -5,9 +5,9 @@ import type {
   AuditDelegationConfig,
   AuditExtraAction,
   ResolvedAuditAuthEventsConfig,
-} from '../types'
+} from '../types.js'
 
-import { BUILT_IN_AUTH_ACTION_OPTIONS } from '../utils/resolveAuthEvents'
+import { BUILT_IN_AUTH_ACTION_OPTIONS } from '../utils/resolveAuthEvents.js'
 
 /** Default read access: any authenticated user may read the audit trail. */
 const defaultReadAccess: Access = ({ req }) => Boolean(req.user)

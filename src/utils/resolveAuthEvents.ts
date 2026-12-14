@@ -1,4 +1,8 @@
-import type { AuditAuthEvent, AuditAuthEventsConfig, ResolvedAuditAuthEventsConfig } from '../types'
+import type {
+  AuditAuthEvent,
+  AuditAuthEventsConfig,
+  ResolvedAuditAuthEventsConfig,
+} from '../types.js'
 
 /** Maps a public {@link AuditAuthEvent} onto the stored `action` value. */
 export const AUTH_EVENT_TO_ACTION = {

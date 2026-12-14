@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 
-import type { PayloadRequest, RequestMeta } from '../types'
+import type { PayloadRequest, RequestMeta } from '../types.js'
 
 /**
  * Forensic extraction flags. When a flag is `false` the corresponding metadata

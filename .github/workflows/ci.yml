@@ -52,6 +52,11 @@ jobs:
       - name: Test (with coverage)
         run: pnpm run test:int:cov
 
+      - name: Build and check ESM output
+        run: |
+          pnpm run build
+          pnpm run check:esm
+
       - name: Code coverage comments
         if: github.event_name == 'pull_request'
         uses: kcjpop/coverage-comments@v2.2

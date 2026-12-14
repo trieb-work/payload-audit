@@ -11,10 +11,10 @@ import {
   type SanitizedCollectionConfig,
 } from 'payload'
 
-import type { AuditDelegationUser, AuditRequestContext } from '../types'
+import type { AuditDelegationUser, AuditRequestContext } from '../types.js'
 
-import { emitAuthEvent } from '../utils/emitAuthEvent'
-import { getAuditLogCustom } from '../utils/getAuditLogCustom'
+import { emitAuthEvent } from '../utils/emitAuthEvent.js'
+import { getAuditLogCustom } from '../utils/getAuditLogCustom.js'
 
 const AUTH_SKIP_OPERATIONS = new Set(['forgotPassword', 'login', 'logout', 'refresh'])
 

@@ -3,10 +3,10 @@ import type {
   AuditDelegationConfig,
   AuditDelegationUser,
   PayloadRequest,
-} from '../types'
+} from '../types.js'
 
-import { type ExtractForensicsOptions, extractRequestMeta } from './extractRequestMeta'
-import { resolveDelegation } from './resolveDelegation'
+import { type ExtractForensicsOptions, extractRequestMeta } from './extractRequestMeta.js'
+import { resolveDelegation } from './resolveDelegation.js'
 
 /**
  * Loosely-typed view of `payload.create`. The plugin is generic and must not
