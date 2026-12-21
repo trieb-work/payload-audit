@@ -115,6 +115,10 @@ auditLogPlugin({
   // RFC 8693 delegation/impersonation-aware logging. Enabled by default.
   delegation: { enabled: true, maxChainDepth: 10 },
 
+  // Optional notification for failed audit writes (e.g. error tracking).
+  // Audit writes never break the audited operation; the callback is guarded.
+  onWriteError: (error, context) => reportAuditLoss(error, context),
+
   // Custom action types beyond create/update/delete/file_upload/file_delete.
   extraActions: [
     { value: 'impersonation.started', label: 'Impersonation started' },

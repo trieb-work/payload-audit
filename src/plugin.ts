@@ -138,6 +138,7 @@ export const auditLogPlugin =
         delegation,
         forensics,
         isUpload: Boolean(collection.upload),
+        onWriteError: pluginConfig.onWriteError,
         tenantFieldName: multiTenant?.tenantFieldName,
         useAsTitle,
       }
@@ -197,6 +198,7 @@ export const auditLogPlugin =
         authEvents,
         delegation,
         forensics,
+        onWriteError: pluginConfig.onWriteError,
       },
     }
 

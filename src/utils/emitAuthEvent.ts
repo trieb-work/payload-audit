@@ -105,6 +105,25 @@ export async function emitAuthEvent(args: EmitAuthEventArgs): Promise<void> {
       { err: error, event },
       '[payload-audit] Failed to write auth audit event',
     )
+    // Auth events are audited on the same "never break the operation" path;
+    // surface the failure without letting the notification itself throw.
+    const onWriteError = runtime.onWriteError
+    if (onWriteError) {
+      try {
+        onWriteError(error, {
+          action: AUTH_EVENT_TO_ACTION[event],
+          auditCollectionSlug: runtime.auditCollectionSlug,
+          collection,
+          docId,
+          operation: event,
+        })
+      } catch (callbackError) {
+        req.payload.logger.error(
+          { err: callbackError },
+          '[payload-audit] onWriteError callback failed (auth event)',
+        )
+      }
+    }
   }
 }
 

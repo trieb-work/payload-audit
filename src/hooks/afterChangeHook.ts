@@ -15,7 +15,10 @@ import { writeAuditLog } from '../utils/writeAuditLog'
  * standard `create` / `update` actions.
  *
  * Failures are logged but never thrown — audit logging must not break the
- * operation that triggered it. `context.skipAuditLog` opts a single operation
+ * operation that triggered it. An optional `onWriteError` callback additionally
+ * surfaces the failure to the host application (e.g. error tracking) and is
+ * itself guarded so it can never break the operation either.
+ * `context.skipAuditLog` opts a single operation
  * out; `skipAuthInternalAudit` suppresses only auth-collection writes during
  * Payload login/logout handling.
  */
@@ -27,6 +30,7 @@ export function createAuditAfterChangeHook(options: AuditHookOptions): Collectio
     delegation,
     forensics,
     isUpload,
+    onWriteError,
     tenantFieldName,
     useAsTitle,
   } = options
@@ -62,6 +66,24 @@ export function createAuditAfterChangeHook(options: AuditHookOptions): Collectio
         { collection: collectionSlug, docId: doc?.id, err: error, operation },
         '[payload-audit] Failed to write audit log (afterChange)',
       )
+      // Surface the failure (log alone is not enough for silent audit loss).
+      // The callback is guarded: notifying must never break the operation.
+      if (onWriteError) {
+        try {
+          onWriteError(error, {
+            action,
+            auditCollectionSlug,
+            collection: collectionSlug,
+            docId: doc?.id != null ? String(doc.id) : '',
+            operation,
+          })
+        } catch (callbackError) {
+          req.payload.logger.error(
+            { err: callbackError },
+            '[payload-audit] onWriteError callback failed (afterChange)',
+          )
+        }
+      }
     }
 
     return doc
