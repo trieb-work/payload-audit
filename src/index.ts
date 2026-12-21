@@ -40,6 +40,8 @@ export {
   type AuditMultiTenantConfig,
   type AuditRequestContext,
   type AuditRetentionConfig,
+  type AuditWriteErrorContext,
+  type AuditWriteErrorHandler,
   DEFAULT_AUDIT_COLLECTION_SLUG,
   type RequestMeta,
   type ResolvedAuditAuthEventsConfig,

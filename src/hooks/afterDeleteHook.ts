@@ -14,7 +14,9 @@ import { writeAuditLog } from '../utils/writeAuditLog'
  * deleting the document removes the underlying stored file.
  *
  * Failures are logged but never thrown. See `shouldSkipDocumentAudit` for the
- * context flags that suppress logging.
+ * context flags that suppress logging. An optional `onWriteError` callback
+ * additionally surfaces the failure (e.g. to error tracking) and is guarded so
+ * it cannot break the operation.
  */
 export function createAuditAfterDeleteHook(options: AuditHookOptions): CollectionAfterDeleteHook {
   const {
@@ -24,6 +26,7 @@ export function createAuditAfterDeleteHook(options: AuditHookOptions): Collectio
     delegation,
     forensics,
     isUpload,
+    onWriteError,
     tenantFieldName,
     useAsTitle,
   } = options
@@ -61,6 +64,24 @@ export function createAuditAfterDeleteHook(options: AuditHookOptions): Collectio
         { collection: collectionSlug, docId: id, err: error, operation: 'delete' },
         '[payload-audit] Failed to write audit log (afterDelete)',
       )
+      // Surface the failure (log alone is not enough for silent audit loss).
+      // The callback is guarded: notifying must never break the operation.
+      if (onWriteError) {
+        try {
+          onWriteError(error, {
+            action,
+            auditCollectionSlug,
+            collection: collectionSlug,
+            docId: String(id),
+            operation: 'delete',
+          })
+        } catch (callbackError) {
+          req.payload.logger.error(
+            { err: callbackError },
+            '[payload-audit] onWriteError callback failed (afterDelete)',
+          )
+        }
+      }
     }
 
     return doc

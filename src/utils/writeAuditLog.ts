@@ -105,13 +105,59 @@ function resolveActorValue(
 }
 
 /**
+ * Builds the request used for the audit insert: a shallow copy of the incoming
+ * request without `transactionID`.
+ *
+ * The copy keeps headers, user, method and URL, so forensics and actor
+ * resolution stay intact, but Payload opens (and, on failure, kills) its own
+ * transaction for the audit insert. That is the whole point of the copy: a
+ * failing audit write must never roll back the business write that triggered
+ * it.
+ *
+ * A prototype clone (`Object.create(req)`) is **not** enough: `headers`,
+ * `method` and `url` are native `Request` accessors that read private fields and
+ * have no setter, so they neither work nor can be assigned on a clone. Their
+ * values are therefore copied explicitly. The request's `payloadDataLoader` is
+ * dropped on purpose — it is bound to the original request (and its
+ * transaction), see below.
+ */
+function createAuditRequest(req: PayloadRequest | undefined): PayloadRequest | undefined {
+  if (!req) {
+    return undefined
+  }
+
+  return {
+    ...req,
+    headers: req.headers,
+    method: req.method,
+    // Payload's DataLoader closes over the request it was created for and
+    // rewrites `req.transactionID` in `_batchLoadFn`. Reusing the business
+    // loader here would therefore hijack the business transaction as soon as
+    // the audit insert populates a relationship. Own property `undefined`
+    // makes `createLocalReq` build a loader bound to this copy.
+    payloadDataLoader: undefined,
+    // `initTransaction` then starts a transaction of its own instead of
+    // joining the business transaction.
+    transactionID: undefined,
+    url: req.url,
+  } as unknown as PayloadRequest
+}
+
+/**
  * Writes a single immutable audit log entry.
  *
  * This is the only sanctioned way to create audit entries: create access on the
  * audit collection is denied for everyone, so writes go through here with
- * `overrideAccess: true`. The request is forwarded to `payload.create` so the
- * write participates in the same transaction as the operation that triggered
- * it, keeping the trail consistent with the audited change.
+ * `overrideAccess: true`.
+ *
+ * The insert is deliberately **decoupled** from the transaction of the audited
+ * operation: it runs on a request copy without `transactionID` (see
+ * {@link createAuditRequest}). Payload's `killTransaction` after a failed audit
+ * insert therefore only discards the audit transaction, never the business
+ * write. The trade-off is a trail entry that commits independently and can
+ * outlive a business write that fails afterwards (orphaned entry). For the
+ * generic trail that is the safer failure mode; critical evidence writers stay
+ * transaction-bound and fail loud.
  */
 export async function writeAuditLog(args: WriteAuditLogArgs): Promise<void> {
   const {
@@ -204,11 +250,12 @@ export async function writeAuditLog(args: WriteAuditLogArgs): Promise<void> {
   }
 
   const payload = req.payload as unknown as LooseCreatePayload
+  const auditReq = createAuditRequest(req)
 
   await payload.create({
     collection: auditCollectionSlug,
     data,
     overrideAccess: true,
-    req,
+    ...(auditReq ? { req: auditReq } : {}),
   })
 }

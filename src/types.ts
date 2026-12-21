@@ -91,6 +91,31 @@ export interface ResolvedAuditAuthEventsConfig {
     refresh: boolean
   }
 }
+/**
+ * Describes an audit write that failed. Passed to
+ * {@link AuditWriteErrorHandler}.
+ */
+export interface AuditWriteErrorContext {
+  /** Action that was about to be recorded (`create`, `update`, …). */
+  action: string
+  /** Slug of the audit collection the entry was written to. */
+  auditCollectionSlug: string
+  /** Slug of the collection whose change was audited. */
+  collection: string
+  /** Id of the audited document. */
+  docId: string
+  /** Hook operation (`create`, `update`, `delete`) or the auth event name. */
+  operation: string
+}
+
+/**
+ * Optional notification hook for failed audit writes.
+ *
+ * Audit writes never break the audited operation; the failure is logged and
+ * this callback additionally surfaces it (e.g. to error tracking). The plugin
+ * guards the call, so the callback must never be relied on to throw.
+ */
+export type AuditWriteErrorHandler = (error: unknown, context: AuditWriteErrorContext) => void
 
 /**
  * Runtime options the plugin stores on `payload.config.custom.auditLog` so
@@ -107,6 +132,8 @@ export interface AuditLogCustomConfig {
     requestPath: boolean
     tokenFingerprint: boolean
   }
+  /** Host notification for failed audit writes (see {@link AuditWriteErrorHandler}). */
+  onWriteError?: AuditWriteErrorHandler
 }
 
 /** Key under `payload.config.custom` where {@link AuditLogCustomConfig} lives. */
@@ -342,6 +369,12 @@ export interface AuditLogPluginConfig {
   forensics?: AuditForensicsConfig
   /** Optional multi-tenant support. Disabled unless `enabled` is `true`. */
   multiTenant?: AuditMultiTenantConfig
+  /**
+   * Notification hook for failed audit writes (after the failure was logged).
+   * Audit writes never break the audited operation; use this to surface
+   * genuinely lost trail entries in error tracking.
+   */
+  onWriteError?: AuditWriteErrorHandler
   /** Retention policy. When omitted, entries are kept indefinitely. */
   retention?: AuditRetentionConfig
 }
@@ -371,6 +404,8 @@ export interface AuditHookOptions {
   }
   /** Whether the audited collection is upload-enabled (stores files). */
   isUpload: boolean
+  /** Notification hook for failed audit writes (after the failure was logged). */
+  onWriteError?: AuditWriteErrorHandler
   /**
    * When multi-tenant support is on, the tenant field name to read from the
    * audited document and write onto the audit entry. Undefined disables it.
