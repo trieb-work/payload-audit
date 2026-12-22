@@ -1,5 +1,14 @@
 # @trieb.work/payload-audit
 
+## 1.4.1
+
+### Patch Changes
+
+- 9542b7b: Drop unused peer dependencies `next`, `react` and
+  `@payloadcms/db-mongodb`. The plugin only imports `payload` (plus
+  `node:crypto`), so consumers on Next 16 or other database adapters no longer
+  get unmet-peer warnings.
+
 ## 1.4.0
 
 ### Minor Changes
