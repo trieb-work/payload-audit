@@ -1,10 +1,10 @@
 import type { Config, Plugin } from 'payload'
 
-import type { AuditLogPluginConfig } from './types'
+import type { AuditLogPluginConfig } from './types.js'
 
-import { buildAuditLogsCollection } from './collections/auditLogs'
-import { createAuditAfterChangeHook } from './hooks/afterChangeHook'
-import { createAuditAfterDeleteHook } from './hooks/afterDeleteHook'
+import { buildAuditLogsCollection } from './collections/auditLogs.js'
+import { createAuditAfterChangeHook } from './hooks/afterChangeHook.js'
+import { createAuditAfterDeleteHook } from './hooks/afterDeleteHook.js'
 import {
   createAuditAfterErrorHook,
   createAuditAfterForgotPasswordHook,
@@ -12,10 +12,10 @@ import {
   createAuditAfterLogoutHook,
   createAuditAfterRefreshHook,
   createAuditBeforeOperationHook,
-} from './hooks/authEventHooks'
-import { createPruneAuditLogsTask } from './tasks/pruneAuditLogs'
-import { AUDIT_LOG_CUSTOM_KEY, DEFAULT_AUDIT_COLLECTION_SLUG } from './types'
-import { resolveAuthEventsConfig } from './utils/resolveAuthEvents'
+} from './hooks/authEventHooks.js'
+import { createPruneAuditLogsTask } from './tasks/pruneAuditLogs.js'
+import { AUDIT_LOG_CUSTOM_KEY, DEFAULT_AUDIT_COLLECTION_SLUG } from './types.js'
+import { resolveAuthEventsConfig } from './utils/resolveAuthEvents.js'
 
 /**
  * Payload's internal collections. These are never audited: they are framework

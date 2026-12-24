@@ -1,6 +1,6 @@
-import type { AuditLogCustomConfig, PayloadRequest } from '../types'
+import type { AuditLogCustomConfig, PayloadRequest } from '../types.js'
 
-import { AUDIT_LOG_CUSTOM_KEY } from '../types'
+import { AUDIT_LOG_CUSTOM_KEY } from '../types.js'
 
 /**
  * Reads the runtime config the plugin stored on `payload.config.custom.auditLog`.

@@ -1,11 +1,11 @@
 import type { CollectionAfterDeleteHook } from 'payload'
 
-import type { AuditAction, AuditHookOptions } from '../types'
+import type { AuditAction, AuditHookOptions } from '../types.js'
 
-import { extractTenant, extractTenantName } from '../utils/extractTenant'
-import { resolveDocTitle } from '../utils/resolveDocTitle'
-import { shouldSkipDocumentAudit } from '../utils/shouldSkipDocumentAudit'
-import { writeAuditLog } from '../utils/writeAuditLog'
+import { extractTenant, extractTenantName } from '../utils/extractTenant.js'
+import { resolveDocTitle } from '../utils/resolveDocTitle.js'
+import { shouldSkipDocumentAudit } from '../utils/shouldSkipDocumentAudit.js'
+import { writeAuditLog } from '../utils/writeAuditLog.js'
 
 /**
  * Builds an `afterDelete` hook that records a delete audit entry.

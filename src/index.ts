@@ -1,8 +1,8 @@
-export { buildAuditLogsCollection } from './collections/auditLogs'
-export type { BuildAuditLogsCollectionArgs } from './collections/auditLogs'
+export { buildAuditLogsCollection } from './collections/auditLogs.js'
+export type { BuildAuditLogsCollectionArgs } from './collections/auditLogs.js'
 
-export { createAuditAfterChangeHook } from './hooks/afterChangeHook'
-export { createAuditAfterDeleteHook } from './hooks/afterDeleteHook'
+export { createAuditAfterChangeHook } from './hooks/afterChangeHook.js'
+export { createAuditAfterDeleteHook } from './hooks/afterDeleteHook.js'
 export {
   createAuditAfterErrorHook,
   createAuditAfterForgotPasswordHook,
@@ -10,9 +10,9 @@ export {
   createAuditAfterLogoutHook,
   createAuditAfterRefreshHook,
   createAuditBeforeOperationHook,
-} from './hooks/authEventHooks'
+} from './hooks/authEventHooks.js'
 
-export { auditLogPlugin } from './plugin'
+export { auditLogPlugin } from './plugin.js'
 
 export {
   createPruneAuditLogsTask,
@@ -21,7 +21,7 @@ export {
   pruneAuditLogs,
   type PruneAuditLogsArgs,
   type PruneAuditLogsResult,
-} from './tasks/pruneAuditLogs'
+} from './tasks/pruneAuditLogs.js'
 
 export {
   AUDIT_LOG_CUSTOM_KEY,
@@ -45,19 +45,19 @@ export {
   DEFAULT_AUDIT_COLLECTION_SLUG,
   type RequestMeta,
   type ResolvedAuditAuthEventsConfig,
-} from './types'
+} from './types.js'
 
-export { emitAuthEvent } from './utils/emitAuthEvent'
-export type { EmitAuthEventArgs } from './utils/emitAuthEvent'
-export { extractRequestMeta } from './utils/extractRequestMeta'
-export { extractTenant, extractTenantName } from './utils/extractTenant'
+export { emitAuthEvent } from './utils/emitAuthEvent.js'
+export type { EmitAuthEventArgs } from './utils/emitAuthEvent.js'
+export { extractRequestMeta } from './utils/extractRequestMeta.js'
+export { extractTenant, extractTenantName } from './utils/extractTenant.js'
 export {
   AUTH_EVENT_TO_ACTION,
   BUILT_IN_AUTH_ACTION_OPTIONS,
   resolveAuthEventsConfig,
-} from './utils/resolveAuthEvents'
-export { resolveDelegation } from './utils/resolveDelegation'
-export type { ResolvedDelegation } from './utils/resolveDelegation'
-export { resolveDocTitle } from './utils/resolveDocTitle'
-export { writeAuditLog } from './utils/writeAuditLog'
-export type { WriteAuditLogArgs } from './utils/writeAuditLog'
+} from './utils/resolveAuthEvents.js'
+export { resolveDelegation } from './utils/resolveDelegation.js'
+export type { ResolvedDelegation } from './utils/resolveDelegation.js'
+export { resolveDocTitle } from './utils/resolveDocTitle.js'
+export { writeAuditLog } from './utils/writeAuditLog.js'
+export type { WriteAuditLogArgs } from './utils/writeAuditLog.js'

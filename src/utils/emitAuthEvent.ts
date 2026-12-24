@@ -1,8 +1,8 @@
-import type { AuditAuthEvent, AuditDelegationUser, PayloadRequest } from '../types'
+import type { AuditAuthEvent, AuditDelegationUser, PayloadRequest } from '../types.js'
 
-import { getAuditLogCustom } from './getAuditLogCustom'
-import { AUTH_EVENT_TO_ACTION, isAuthEventEnabled } from './resolveAuthEvents'
-import { writeAuditLog } from './writeAuditLog'
+import { getAuditLogCustom } from './getAuditLogCustom.js'
+import { AUTH_EVENT_TO_ACTION, isAuthEventEnabled } from './resolveAuthEvents.js'
+import { writeAuditLog } from './writeAuditLog.js'
 
 /** Document id used when no user document is known (failed login, etc.). */
 export const UNKNOWN_AUTH_DOC_ID = 'unknown'
